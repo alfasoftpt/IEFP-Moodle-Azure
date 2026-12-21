@@ -72,8 +72,13 @@ set -ex
     check_fileServerType_param $fileServerType
 
     #Updating php sources
-   sudo add-apt-repository ppa:ondrej/php -y
-   sudo apt-get update
+    sudo apt-get update
+    sudo apt-get install -y ca-certificates curl lsb-release
+    sudo curl -fsSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb
+    sudo dpkg -i /tmp/debsuryorg-archive-keyring.deb
+    echo "deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ $(lsb_release -sc) main" \
+    | sudo tee /etc/apt/sources.list.d/php.list
+    sudo apt-get update
 
     if [ "$dbServerType" = "mysql" ]; then
       mysqlIP=$dbIP

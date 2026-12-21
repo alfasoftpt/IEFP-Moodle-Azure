@@ -63,8 +63,14 @@ check_fileServerType_param $fileServerType
   dpkg -i /tmp/packages-microsoft-prod.deb
   curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
   
-  # add PHP-FPM repository 
-  add-apt-repository ppa:ondrej/php -y > /dev/null 2>&1
+  #Updating php sources
+  sudo apt-get update
+  sudo apt-get install -y ca-certificates curl lsb-release
+  sudo curl -fsSLo /tmp/debsuryorg-archive-keyring.deb https://packages.sury.org/debsuryorg-archive-keyring.deb
+  sudo dpkg -i /tmp/debsuryorg-archive-keyring.deb
+  echo "deb [signed-by=/usr/share/keyrings/debsuryorg-archive-keyring.gpg] https://packages.sury.org/php/ $(lsb_release -sc) main" \
+  | sudo tee /etc/apt/sources.list.d/php.list
+  sudo apt-get update
 
   apt-get -qq -o=Dpkg::Use-Pty=0 update 
 
